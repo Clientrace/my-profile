@@ -27,8 +27,36 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy with SST
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project is deployed to AWS using [SST](https://sst.dev/) (see `sst.config.ts`). SST provisions the Next.js site behind CloudFront, with static assets in S3.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+### Prerequisites
+
+- Node.js and `npm install` completed
+- AWS credentials configured locally (e.g. `~/.aws/credentials` or `AWS_PROFILE` / `AWS_ACCESS_KEY_ID` env vars) with permission to manage CloudFront, S3, Lambda, and IAM
+- The existing production S3 bucket (`clarence-webprofile-prod`) and CloudFront distribution (`E1X57TBRF98HT`) are referenced in `sst.config.ts`
+
+### Deploy to production
+
+```bash
+npm run deploy
+```
+
+This runs `sst deploy --stage prod`. The `production` stage is marked `protect: true` and `removal: "retain"` in `sst.config.ts`, so resources will not be destroyed on stack removal.
+
+### Deploy to a different stage
+
+```bash
+npx sst deploy --stage <stage-name>
+```
+
+Non-production stages use `removal: "remove"` and will tear down cleanly with `npx sst remove --stage <stage-name>`.
+
+### Local development against SST
+
+```bash
+npx sst dev
+```
+
+This starts SST in live mode alongside the Next.js dev server.
