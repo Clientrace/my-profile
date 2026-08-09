@@ -31,6 +31,18 @@ const ProjectSection = ({ hoverAction, animationFlag }) => {
       <Divider />
       <div className="flex flex-wrap w-full gap-2 scroll-smooth overflow-auto items-center justify-start">
         <ProjectCard
+          linkoutUrl="https://github.com/Clientrace/pickaxe.cloud"
+          name="Pickaxe.cloud"
+          imageUrl="/assets/pickaxe.png"
+          platform="AWS"
+          year="2026"
+          tech={["python"]}
+        >
+          A CLI that spins up a Minecraft server on AWS from a single config
+          file, migrating your existing world if you have one.
+        </ProjectCard>
+
+        <ProjectCard
           linkoutUrl="/projects/friday-bot"
           name="Friday Chatbot"
           imageUrl="/assets/friday.png"
