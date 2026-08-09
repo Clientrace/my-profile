@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 
 import Head from "next/head";
 import Home from "../../components/homev2";
@@ -54,6 +53,17 @@ const Projects = () => {
           <div className={styles[""]}>
             <div className={styles["projectList"]}>
               <ProjectCard
+                linkoutUrl="https://github.com/Clientrace/pickaxe.cloud"
+                name="Pickaxe.cloud"
+                imageUrl="/assets/pickaxe.png"
+                platform="AWS"
+                year="2026"
+                tech={["python"]}
+              >
+                A CLI that spins up a Minecraft server on AWS from a single
+                config file, migrating your existing world if you have one.
+              </ProjectCard>
+              <ProjectCard
                 linkoutUrl="/projects/friday-bot"
                 name="Friday Chatbot"
                 imageUrl="/assets/friday.png"
@@ -68,7 +78,7 @@ const Projects = () => {
                 linkoutUrl="/projects/pymicro"
                 name="Pymicro"
                 imageUrl="/assets/py-micro.svg"
-                platform="AWS Lambda"
+                platform="AWS"
                 year="2022"
                 tech={["python"]}
               >
@@ -79,7 +89,7 @@ const Projects = () => {
                 linkoutUrl="https://github.com/Clientrace/go-micro"
                 name="Go-micro"
                 imageUrl="/assets/go-micro.svg"
-                platform="AWS Lambda"
+                platform="AWS"
                 year="2022"
                 tech={["golang"]}
               >
