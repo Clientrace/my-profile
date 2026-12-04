@@ -1,3 +1,5 @@
+import styles from "./styles.module.scss";
+
 const techs = [
   {
     src: "https://user-images.githubusercontent.com/25181517/183423507-c056a6f9-1ba8-4312-a350-19bcbc5a8697.png",
@@ -150,15 +152,15 @@ const techs = [
   },
 ];
 
-export const TechDump = () => {
+export const TechDump = ({ labelClassName = "" }) => {
   return (
-    <div className="w-full h-full my-4">
-      <div className="my-4">Tech Dump: </div>
-      <div className="flex flex-wrap w-full h-full gap-2 overflow-wrap">
+    <div className="w-full h-full">
+      <div className={labelClassName}>Tech Dump</div>
+      <div className={styles["grid"]}>
         {techs.map((tech) => {
           return (
-            <div className="flex w-16 h-16 items-end align-bottom justify-center">
-              <img className="w-12 h-12" src={tech.src} />
+            <div key={tech.title} className={styles["tile"]} title={tech.title}>
+              <img src={tech.src} alt={tech.title} loading="lazy" />
             </div>
           );
         })}

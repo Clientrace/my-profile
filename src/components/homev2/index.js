@@ -33,16 +33,16 @@ const Home = ({
 
   useEffect(() => {
     window.addEventListener("scroll", handleScroll);
-    window.removeEventListener("scroll", () => handleScroll());
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <>
       <div
         ref={pageRef}
-        className={`${styles["Main"]} relative flex w-full text-white justify-center align-center text-center flex-col`}
+        className={`${styles["Main"]} relative flex w-full text-white justify-center items-center text-center flex-col`}
       >
-        <div className="absolute w-full h-full flex align-middle items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden">
           <div
             className="w-full h-full"
             style={{
@@ -53,26 +53,28 @@ const Home = ({
               opacity: 0.15,
             }}
           />
+          <div className={styles["fade"]} />
         </div>
-        <div className="tracking-wider">
+        <div className="relative tracking-wider">
           <motion.h1
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             onHoverStart={() => setCmdText("> Yep, that's my name")}
           >
-            <div className="text-2xl sm:text-4xl">
+            <div className="text-3xl sm:text-5xl">
               <Name text={headingText} initSpeed={300} />
             </div>
           </motion.h1>
         </div>
-        <div className={`${styles["mainSubtitle"]} -mt-2 sm:mt-0`}>
+        <div className={`${styles["mainSubtitle"]} relative -mt-2 sm:mt-0`}>
           <motion.h4 {...titleAnimation}>
-            <div className="text-sm sm:text-lg">{subheadingText}</div>
+            <div className="font-mono text-xs sm:text-base">
+              {subheadingText}
+            </div>
           </motion.h4>
         </div>
         <div
-          className="flex gap-x-2 align-center text-center justify-center"
-          style={{ zIndex: "1000" }}
+          className={`${styles["socials"]} relative flex gap-x-3 justify-center`}
         >
           <Icon
             onHoverStart={() => setCmdText("> Jump to my facebook profile")}

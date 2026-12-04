@@ -1,0 +1,40 @@
+@import "../../styles/colors";
+
+.iconChip {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: $surface-light;
+  border: 1px solid $line-light;
+}
+
+.title {
+  color: $dark;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  color: $grey;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.description {
+  color: $grey;
+  max-width: 65ch;
+  margin-top: 1rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 640px) {
+  .title {
+    font-size: 2rem;
+  }
+}

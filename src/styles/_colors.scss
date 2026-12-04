@@ -4,3 +4,8 @@ $dark2: #232323;
 $grey: #555;
 $white: white;
 
+// Translucent variants of the palette above, for borders and glass surfaces
+$line-dark: rgba(255, 255, 255, 0.08);
+$line-dark-strong: rgba(255, 255, 255, 0.16);
+$line-light: #e5e5e5;
+$surface-light: #fafafa;

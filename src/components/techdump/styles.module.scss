@@ -1,0 +1,32 @@
+@import "../../styles/colors";
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  border-radius: 0.75rem;
+  border: 1px solid $line-light;
+  background: $white;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease;
+
+  img {
+    width: 60%;
+    height: 60%;
+    object-fit: contain;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: #d4d4d4;
+    box-shadow: 0 8px 16px -10px rgba(0, 0, 0, 0.25);
+  }
+}

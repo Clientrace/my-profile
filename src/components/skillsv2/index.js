@@ -2,18 +2,72 @@ import SectionWrapper from "../sectionWrapper";
 import Heading from "../heading/heading";
 
 import Gauage from "../gauge/gauge";
-import Subheading from "../subheading/subheading";
 import Divider from "../divider/divider";
 
 import { useEffect, useState } from "react";
 import { TechDump } from "../techdump";
+import styles from "./styles.module.scss";
+
+const BASIC_SKILLS = [
+  "Python",
+  "Javascript",
+  "Typescript",
+  "NodeJS",
+  "Go lang",
+  "HTML",
+  "CSS",
+  "SCSS",
+  "Java",
+  "C",
+  "C++",
+  "MySQL",
+  "NoSQL",
+];
+
+const ADVANCED_SKILLS = [
+  "ReactJS",
+  "AngularJS",
+  "MeteorJS",
+  "VueJS",
+  "DynamoDB",
+  "AWS",
+  "Serverless",
+  "Terraform",
+  "Postgres",
+  "Redis",
+  "OpenCV",
+  "Linux",
+  "MongoDB",
+  "NativeScript",
+  "DialogFlow",
+  "Postman",
+  "Cypress",
+];
 
 const GauageBar = ({ title, meter }) => {
   return (
-    <div className="w-full h-auto mt-2">
-      <div className="h-4 text-sm text-white">{title}</div>
-      <div className="mt-2.5 w-full h-2 text-white">
+    <div className={`${styles["gaugeRow"]} w-full`}>
+      <div className="flex justify-between text-sm text-white">
+        <span>{title}</span>
+        <span className="font-mono text-xs text-gray-400">{meter}</span>
+      </div>
+      <div className={styles["track"]}>
         <Gauage percent={meter} />
+      </div>
+    </div>
+  );
+};
+
+const SkillChips = ({ label, skills }) => {
+  return (
+    <div className="w-full">
+      <div className={styles["label"]}>{label}</div>
+      <div className={styles["chips"]}>
+        {skills.map((skill) => (
+          <span key={skill} className={styles["chip"]}>
+            {skill}
+          </span>
+        ))}
       </div>
     </div>
   );
@@ -33,41 +87,37 @@ const Skills = ({ hoverAction, animationFlag }) => {
 
   return (
     <SectionWrapper hoverAction={hoverAction}>
-      <Heading>Technical Skills</Heading>
-      <div className="w-full flex flex-col sm:flex-row md:flex-col lg:flex-col xl:flex-row">
+      <Heading subtitle="Languages, frameworks and the tools I reach for">
+        Technical Skills
+      </Heading>
+      <Divider />
+      <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-10">
         <div className="w-full">
-          <div className="w-full">
-            <Subheading>Basic (Languages, Styling and Databases):</Subheading>
-            <div className="text-sm sm:text-base">
-              Python, Javascript, Typescript, NodeJS, Go lang, HTML, CSS, SCSS,
-              Java, C, C++, MySQL, NoSQL
-            </div>
+          <SkillChips
+            label="Basic — Languages, Styling and Databases"
+            skills={BASIC_SKILLS}
+          />
+          <div className="mt-8">
+            <SkillChips
+              label="Advance — Frameworks, Platforms, Cloud and Others"
+              skills={ADVANCED_SKILLS}
+            />
           </div>
-          <Divider />
-          <div className="w-full">
-            <Subheading>
-              Advance (Frameworks, Platforms, Cloud, and Other Technologies):
-            </Subheading>
-            <div className="text-sm sm:text-base">
-              ReactJS, AngularJS, MeteorJS, VueJS, DynamoDB, AWS, Serverless,
-              Terraform, Postgres, Redis, OpenCV, Linux, MongoDB, NativeScript,
-              DialogFlow, Postman, Cypress
-            </div>
-          </div>
-          <Divider />
-          <div>
-            <TechDump />
+          <div className="mt-8">
+            <TechDump labelClassName={styles["label"]} />
           </div>
         </div>
-        <div className="w-full px-0 sm:px-2 sm:mt-2">
-          <div className="py-4 px-10" style={{ backgroundColor: "#222" }}>
-            <div className="text-white my-2">
-              <div className="text-base">Language Mastery Chart</div>
-              <div className="text-xs">
+        <div className="w-full">
+          <div className={styles["chart"]}>
+            <div className="text-white">
+              <div className="text-base font-semibold">
+                Language Mastery Chart
+              </div>
+              <div className="text-xs text-gray-400 mt-1">
                 Rating myself in each programming languages
               </div>
             </div>
-            <div className="w-full text-white my-4">
+            <div className="w-full text-white mt-2">
               <GauageBar
                 title={`Python (${computeExperience(2017)}yrs Exp)`}
                 meter="85%"

@@ -1,0 +1,63 @@
+@import "../styles/colors";
+
+.page {
+  background-color: $dark;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("/assets/floating-satellite.jpeg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.12;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba($dark, 0) 0%, $dark 80%);
+  }
+}
+
+.code {
+  font-size: 5rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid $line-dark-strong;
+  background: rgba($white, 0.06);
+  color: $white;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+
+  span {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    color: $white;
+    background: rgba($white, 0.14);
+    border-color: rgba($white, 0.3);
+
+    span {
+      transform: translateX(-3px);
+    }
+  }
+}
+
+@media (min-width: 640px) {
+  .code {
+    font-size: 7rem;
+  }
+}

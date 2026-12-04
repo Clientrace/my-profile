@@ -5,7 +5,7 @@ import Heading from "../heading/heading";
 import Divider from "../divider/divider";
 import SectionWrapper from "../sectionWrapper";
 
-import { ProjectCard } from "./components/projectCard";
+import { ProjectCard, projectGridClass } from "./components/projectCard";
 import { ViewMoreCard } from "./components/viewMoreCard";
 
 const ProjectSection = ({ hoverAction, animationFlag }) => {
@@ -29,7 +29,7 @@ const ProjectSection = ({ hoverAction, animationFlag }) => {
         )}
       </Heading>
       <Divider />
-      <div className="flex flex-wrap w-full gap-2 scroll-smooth overflow-auto items-center justify-start">
+      <div className={projectGridClass}>
         <ProjectCard
           linkoutUrl="https://github.com/Clientrace/pickaxe.cloud"
           name="Pickaxe.cloud"

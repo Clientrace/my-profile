@@ -1,4 +1,5 @@
 import Icon from "../../components/icon/icon";
+import styles from "./heading.module.scss";
 
 const Heading = ({
   children,
@@ -8,18 +9,20 @@ const Heading = ({
 }) => {
   return (
     <div className="w-full">
-      <div className="w-full">
-        <div className="sm:flex align-middle gap-x-2">
-          <div className="sm:mt-2 mt-2 sm:-ml-6">
-            <Icon src={iconUrl ? iconUrl : "/assets/block.svg"} small />
-          </div>
-          <div className="text-base sm:text-3xl tracking-wider">
-            <div className="font-bold sm:font-normal">{children}</div>
-            <div className="sm:text-sm text-xs mt-0 sm:mt-1">{subtitle}</div>
-          </div>
+      <div className="flex items-center gap-x-3">
+        <div className={styles["iconChip"]}>
+          <Icon src={iconUrl ? iconUrl : "/assets/block.svg"} small />
         </div>
-        <div className="mt-1 text-sm sm:text-base">{description}</div>
+        <div>
+          <div className={styles["title"]}>{children}</div>
+          {subtitle && <div className={styles["subtitle"]}>{subtitle}</div>}
+        </div>
       </div>
+      {description && (
+        <div className={`${styles["description"]} text-sm sm:text-base`}>
+          {description}
+        </div>
+      )}
     </div>
   );
 };

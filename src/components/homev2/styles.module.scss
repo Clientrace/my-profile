@@ -1,10 +1,54 @@
 @import "../../styles/colors";
 
-
 .Main {
   background-color: $dark;
-  height: 30vh;
+  min-height: 40vh;
+  padding: 4rem 1.5rem 3rem;
   overflow-y: hidden;
+}
+
+// Vignette + fade into the command bar below
+.fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, rgba($dark, 0) 0%, rgba($dark, 0.55) 75%),
+    linear-gradient(to bottom, rgba($dark, 0) 55%, $dark 100%);
+}
+
+.mainSubtitle {
+  color: #d1d5db;
+  letter-spacing: 0.02em;
+}
+
+.socials {
+  margin-top: 1.5rem;
+  z-index: 10;
+
+  > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    background: rgba($white, 0.06);
+    border: 1px solid $line-dark-strong;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      background: rgba($white, 0.14);
+      border-color: rgba($white, 0.3);
+    }
+
+    img {
+      width: 20px;
+      height: 20px;
+    }
+  }
 }
 
 @media only screen and (max-width: 600px) {

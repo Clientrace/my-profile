@@ -1,7 +1,6 @@
 import Head from "next/head";
 import { useEffect, useState } from "react";
-import Banner from "../../../components/banner";
-import Icon from "../../../components/icon/icon";
+import Link from "next/link";
 import Divider from "../../../components/divider/divider";
 import dynamic from "next/dynamic";
 import styles from "./markdown.module.scss";
@@ -41,11 +40,15 @@ const ProjectDescription = (props) => {
 
   if (!mdText || !project || !toRenderPage) {
     return (
-      <div className="flex w-screen h-screen text-white justify-center align-middle items-center bg-black">
-        <div className="w-max h-max -mt-20">
-          <div className="w-fit h-fit">L O A D I N G</div>
-          <div className="flex mt-2 h-12 w-24 items-center justify-center">
+      <div
+        className={`${styles["loader"]} flex w-screen h-screen text-white justify-center items-center`}
+      >
+        <div className="flex flex-col items-center -mt-20">
+          <div className="flex h-16 w-24 items-center justify-center">
             <GenericLoader />
+          </div>
+          <div className="mt-4 font-mono text-xs tracking-widest text-gray-400">
+            L O A D I N G
           </div>
         </div>
       </div>
@@ -57,25 +60,33 @@ const ProjectDescription = (props) => {
       <Head>
         <title>Project</title>
       </Head>
-      <div className="flex justify-center px-6 sm:px-20 md:px-20 py-4 sm:py-10 bg-white">
-        <div className="max-w-2xl">
+      <div className="flex justify-center bg-white px-6 sm:px-10 pt-10 sm:pt-14 pb-20">
+        <article className="w-full max-w-3xl">
           <Navigator />
-          <div className="flex w-full gap-x-4">
-            <div>
-              <Icon src="/assets/folder.svg" />
+          <Link href="/projects" className={styles["backLink"]}>
+            <span>←</span> All projects
+          </Link>
+          <header className="mt-6">
+            <div className="flex items-center gap-x-4">
+              <div className={styles["iconChip"]}>
+                <img src="/assets/folder.svg" alt="" />
+              </div>
+              <div>
+                <h1 className={styles["title"]}>{project["title"]}</h1>
+                {project["platform"] && (
+                  <div className={styles["platform"]}>{project["platform"]}</div>
+                )}
+              </div>
             </div>
-            <div>
-              <div>{project["title"]}</div>
-              <div className="text-xs text-gray-600">{project["platform"]}</div>
-            </div>
-          </div>
+            {project["description"] && (
+              <p className={styles["lede"]}>{project["description"]}</p>
+            )}
+          </header>
           <Divider />
-          <div className="w-full mt-4">
-            <div className={styles["markdown"]}>
-              <ReactMarkdown>{mdText}</ReactMarkdown>
-            </div>
+          <div className={styles["markdown"]}>
+            <ReactMarkdown>{mdText}</ReactMarkdown>
           </div>
-        </div>
+        </article>
       </div>
       <Footer />
     </PageLoadWrapper>

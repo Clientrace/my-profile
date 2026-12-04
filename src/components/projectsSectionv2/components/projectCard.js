@@ -1,5 +1,20 @@
-import { motion } from "framer-motion";
 import { useRouter } from "next/router";
+
+import styles from "./projectCard.module.scss";
+
+export const projectGridClass = styles["grid"];
+
+// Lets a clickable card behave like a link for keyboard users too
+export const linkProps = (onOpen) => ({
+  role: "link",
+  tabIndex: 0,
+  onClick: onOpen,
+  onKeyDown: (e) => {
+    if (e.key === "Enter") {
+      onOpen();
+    }
+  },
+});
 
 export const ProjectCard = ({
   name,
@@ -14,52 +29,37 @@ export const ProjectCard = ({
 
   const renderTechIcons = () => {
     return (
-      <div>
+      <div className="flex gap-x-1">
         {tech.map((data, idx) => {
           return (
-            <img
-              className="h-6"
-              key={`proj-${idx}`}
-              src={`/assets/${data}.svg`}
-            />
+            <img key={`proj-${idx}`} src={`/assets/${data}.svg`} alt={data} />
           );
         })}
       </div>
     );
   };
   return (
-    <motion.div
-      onClick={() => {
+    <div
+      {...linkProps(() => {
         if (linkoutUrl) {
           router.push(linkoutUrl);
         }
-      }}
-      className="p-6 w-72 h-72 shadow-lg cursor-pointer"
-      style={{ backgroundColor: "#222222" }}
+      })}
+      className={styles["card"]}
     >
-      <div className="flex space-x-2">
-        <div className="w-full">
-          <div className="w-12 h-fit space-x-2">
-            <img src={imageUrl} className="w-12 h-12" />
-          </div>
-        </div>
-        <div className="text-sm text-gray-200">{year}</div>
+      <div className={styles["top"]}>
+        <img src={imageUrl} alt={name} className={styles["logo"]} />
+        <div className={`${styles["year"]} font-mono`}>{year}</div>
       </div>
-      <div>
-        <div className="text-xs text-gray-300 mt-2">{platform}</div>
-        <div className="text-base text-white font-bold tracking-wide">
-          {name}
-        </div>
-        <div className="mt-2 text-gray-200 text-sm h-20">
-          {children}
-          <div className="mt-2">
-            <div className="mt-2">{renderTechIcons()}</div>
-          </div>
-        </div>
-        <div className="flex text-white items-end justify-end h-12">
-          <div className="text-sm">View Project</div>
+      <div className={styles["platform"]}>{platform}</div>
+      <div className={styles["name"]}>{name}</div>
+      <div className={styles["desc"]}>{children}</div>
+      <div className={styles["footer"]}>
+        {renderTechIcons()}
+        <div className={styles["cta"]}>
+          View Project <span className={styles["arrow"]}>→</span>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };

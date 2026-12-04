@@ -1,16 +1,16 @@
 import { motion } from "framer-motion";
-import Heading from "../heading/heading";
 
 const SectionWrapper = ({ hoverAction, children }) => {
   return (
-    <motion.div
-      className="h-auto my-4 sm:my-8"
+    <motion.section
+      className="h-auto py-8 sm:py-12"
       onHoverStart={() => hoverAction()}
-      whileHover={{ opacity: 1 }}
-      style={{ opacity: 0.95 }}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
     >
       <div className="w-full">{children}</div>
-    </motion.div>
+    </motion.section>
   );
 };
 

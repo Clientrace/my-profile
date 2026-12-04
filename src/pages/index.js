@@ -107,7 +107,8 @@ const AppIndex = () => {
             sticky={cmdSticky}
           />
 
-          <div className="px-6 sm:px-20 md:px-40 py-4 sm:py-10 bg-white">
+          <div className="bg-white">
+            <div className="max-w-6xl mx-auto px-6 sm:px-10 py-6 sm:py-10">
             {componentFlags[3] && (
               <ProjectsSection
                 animationFlag={animationFlag}
@@ -133,6 +134,7 @@ const AppIndex = () => {
             )}
 
             {componentFlags[0] && <Quote setCmdText={setInteractiveText} />}
+            </div>
           </div>
 
           {/* {componentFlags[3] && (

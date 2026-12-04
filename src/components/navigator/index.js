@@ -1,5 +1,7 @@
-import React, { useState } from "react";
+import React from "react";
 import { useRouter } from "next/router";
+
+import styles from "./styles.module.scss";
 
 const Navigator = ({ index }) => {
 
@@ -9,19 +11,24 @@ const Navigator = ({ index }) => {
     { name: "Projects", route: "/projects" },
   ]
 
-  return <div className="flex justify-center text-center">
-    <div className="flex w-full py-1 w-max mb-2">
+  return <div className="flex justify-center text-center mb-8">
+    <nav className={styles["nav"]}>
       {
         routes.map((route) => {
-          return <div className={`mx-2 cursor-pointer hover:font-bold ${index === route.route ? "opacity-30" : ""}`} onClick={() => router.push(route.route)}>
+          const active = index === route.route;
+          return <button
+            key={route.route}
+            type="button"
+            aria-current={active ? "page" : undefined}
+            className={`${styles["item"]} ${active ? styles["active"] : ""}`}
+            onClick={() => router.push(route.route)}>
             {route.name}
-          </div>
+          </button>
         })
       }
-    </div>
+    </nav>
   </div>
 }
 
 
 export default Navigator;
-

@@ -1,0 +1,20 @@
+@import "../../styles/colors";
+@import "../../styles/mixins";
+
+.footer {
+  border-top: 1px solid $line-light;
+}
+
+.avatar {
+  width: 4.5rem;
+  height: 4.5rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: 1px solid $line-light;
+  object-fit: cover;
+}
+
+.socials {
+  @include social-buttons-light;
+  margin-top: 0.5rem;
+}

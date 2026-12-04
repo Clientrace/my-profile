@@ -7,12 +7,14 @@ import CMD from "../../components/cmd/cmd";
 import styles from "./projects.module.scss";
 
 import Heading from "../../components/heading/heading";
-import Subheading from "../../components/subheading/subheading";
 import Navigator from "../../components/navigator";
 
 import Divider from "../../components/divider/divider";
 import Footer from "../../components/footer";
-import { ProjectCard } from "../../components/projectsSectionv2/components/projectCard";
+import {
+  ProjectCard,
+  projectGridClass,
+} from "../../components/projectsSectionv2/components/projectCard";
 
 const Projects = () => {
   const [cmdText, setCmdText] = useState("> Browse projects");
@@ -45,13 +47,14 @@ const Projects = () => {
       <div className={styles["mainBodyContainer"]}>
         <div className={styles["body"]}>
           <Navigator index="/projects" />
-          <Heading iconUrl="/assets/folder.svg">All projects</Heading>
-          <div>
-            <Subheading>Click a project to learn more about it</Subheading>
-          </div>
+          <Heading
+            iconUrl="/assets/folder.svg"
+            subtitle="Click a project to learn more about it"
+          >
+            All projects
+          </Heading>
           <Divider />
-          <div className={styles[""]}>
-            <div className={styles["projectList"]}>
+          <div className={projectGridClass}>
               <ProjectCard
                 linkoutUrl="https://github.com/Clientrace/pickaxe.cloud"
                 name="Pickaxe.cloud"
@@ -96,7 +99,6 @@ const Projects = () => {
                 Serverless AWS Framework for creating Restful API in golang. Has
                 it's own CLI for code scaffolding.
               </ProjectCard>
-            </div>
           </div>
         </div>
       </div>

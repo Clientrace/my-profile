@@ -1,21 +1,18 @@
 .mainBodyContainer {
   width: 100%;
-  height: 80vh;
-  padding-top: 30px;
-  padding-top: 30px;
-  padding-left: 15vw;
-  padding-right: 15vw;
-  padding-bottom: 50px;
+  min-height: 80vh;
+  background: white;
 
   .body {
     width: 100%;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+}
 
-    .projectList {
-      width: 100%;
-      display: flex;
-      flex-direction: right;
-      flex-wrap: wrap;
-      column-gap: 0.3em;
-    }
+@media (min-width: 640px) {
+  .mainBodyContainer .body {
+    padding: 3rem 2.5rem 5rem;
   }
 }

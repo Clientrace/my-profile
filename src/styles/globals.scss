@@ -1,17 +1,33 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
 @import "./_colors.scss";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@300&display=swap");
+html {
+  scroll-behavior: smooth;
+}
 
 html,
 body {
-  font-family: "Open Sans" !important;
+  font-family: "Open Sans", system-ui, sans-serif !important;
+  font-weight: 300;
   padding: 0 !important;
   margin: 0 !important;
   background-color: $dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: $dark;
+  color: $white;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace !important;
 }
 
 h1 {
@@ -31,4 +47,15 @@ h4 {
 
 h5 {
   font-size: 0.8em !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }

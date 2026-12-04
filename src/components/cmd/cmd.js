@@ -16,22 +16,22 @@ const CMD = ({
       transition={{ duration: 0.2 }}
       className={
         sticky
-          ? `${styles["command-sticky"]} fixed w-full align-center text-center text-white h-8`
-          : `${styles["command"]} text-white text-center align-center h-8`
+          ? `${styles["command-sticky"]} fixed w-full font-mono text-white`
+          : `${styles["command"]} font-mono text-white`
       }
     >
-      {showFlag ? (
-        <div className="sm:text-sm text-xs">
+      <div className="sm:text-sm text-xs">
+        {showFlag ? (
           <Name
             text={cmdText}
             initSpeed={100}
             refSpeed={60}
             teardown={() => setAccessFlag(true)}
           />
-        </div>
-      ) : (
-        initText
-      )}
+        ) : (
+          initText
+        )}
+      </div>
     </motion.div>
   );
 };

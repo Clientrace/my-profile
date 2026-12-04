@@ -1,8 +1,55 @@
+@import "../../styles/colors";
+
+.card {
+  width: 100%;
+  max-width: 26rem;
+  padding: 2rem;
+  border-radius: 1.25rem;
+  border: 1px solid $line-light;
+  background: $white;
+  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.35);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.5rem;
+  border-radius: 9999px;
+  background: $dark;
+  color: $white;
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    background: $dark2;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.secondaryButton {
+  composes: button;
+  background: $white;
+  color: $dark;
+  border: 1px solid $line-light;
+
+  &:hover {
+    background: $surface-light;
+    border-color: $dark2;
+  }
+}
+
 .dot {
   position: relative;
   width: 100%;
-  font-size: 5em;
+  font-size: 4.5em;
+  font-weight: 600;
   line-height: 1em;
+  letter-spacing: -0.02em;
   display: flex;
   align-items: center;
   text-align: center;
@@ -12,4 +59,5 @@
 .dot2 {
   font-size: 3.5em;
   line-height: 1em;
+  letter-spacing: 0.1em;
 }
