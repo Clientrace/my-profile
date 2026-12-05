@@ -64,17 +64,6 @@ const ProjectSection = ({ hoverAction, animationFlag }) => {
           Serverless AWS Framework for creating Restful API in python. Has it's
           own CLI for code scaffolding.
         </ProjectCard>
-        <ProjectCard
-          linkoutUrl="https://github.com/Clientrace/go-micro"
-          name="Go-micro"
-          imageUrl="/assets/go-micro.svg"
-          platform="AWS Lambda"
-          year="2022"
-          tech={["golang"]}
-        >
-          Serverless AWS Framework for creating Restful API in golang. Has it's
-          own CLI for code scaffolding.
-        </ProjectCard>
         <ViewMoreCard />
       </div>
     </SectionWrapper>
